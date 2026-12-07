@@ -1,98 +1,113 @@
 /*
   Retro / pixel-art theme.
-  Colours are pulled from the avatar: salmon pink, heart red, cream hair.
+  The pink is the avatar's own background (#ff8181), so the title band and
+  the portrait read as one screen. Below it sits a dark "menu" area, like a
+  game's item list, with an RPG dialogue box for the bio.
 */
 :root {
-  --bg: #1c1433;
-  --bg-check: #221940;
-  --panel: #2c2152;
-  --panel-hover: #372a63;
-  --ink: #0b0614;        /* hard pixel shadows and outlines */
-  --text: #fff6e6;
-  --muted: #c7b9e6;
-  --pink: #ff8a8a;
-  --red: #e8212b;
-  --cream: #fff1c2;
+  --pink: #ff8181;      /* avatar background */
+  --red: #e8212b;       /* avatar hearts */
+  --cream: #fff1c2;     /* avatar hair */
+  --ground: #231225;    /* dark wine, leans toward the pink */
+  --panel: #351d39;
+  --panel-hover: #452749;
+  --ink: #120812;       /* outlines and hard shadows */
+  --text: #fff4ec;
+  --muted: #d6bccd;
   --pixel-font: "Pixelify Sans", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; min-width: 0; }
 
 html, body { margin: 0; }
 
 body {
   min-height: 100vh;
   min-height: 100dvh;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 48px 20px 32px;
+  background: var(--ground);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  /* Faint 16px checkerboard, like an old level background */
-  background-color: var(--bg);
-  background-image:
-    conic-gradient(var(--bg-check) 25%, transparent 0 50%, var(--bg-check) 0 75%, transparent 0);
-  background-size: 32px 32px;
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
-.card {
+.wrap {
   width: 100%;
-  max-width: 440px;
-  text-align: center;
+  max-width: 480px;
+  margin-inline: auto;
+  padding-inline: 20px;
 }
 
-/* ---------- Avatar ---------- */
+/* ---------- Title band ---------- */
+
+.top {
+  position: relative;
+  background: var(--pink);
+  color: var(--ink);
+  padding: 36px 0 30px;
+}
+
+/* Stepped pixel edge where the pink meets the dark */
+.top::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -12px;
+  height: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12'%3E%3Cpath d='M0 0h48v6H24v6H0z' fill='%23ff8181'/%3E%3C/svg%3E") repeat-x;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+}
 
 .avatar {
   display: block;
-  width: 144px;
-  height: 144px;
-  margin: 0 auto 22px;
+  width: 116px;
+  height: 116px;
   image-rendering: pixelated;
   border: 4px solid var(--ink);
-  /* cream frame + chunky drop shadow */
-  box-shadow:
-    0 0 0 4px var(--cream),
-    8px 8px 0 4px var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
 }
-
-/* ---------- Name + tagline ---------- */
 
 h1 {
   margin: 0;
   font-family: var(--pixel-font);
-  font-size: 2rem;
+  font-size: 2.1rem;
   font-weight: 700;
-  line-height: 1.1;
-  color: var(--cream);
-  text-shadow: 3px 3px 0 var(--red);
+  line-height: 1;
+  color: var(--ink);
+  text-shadow: 3px 3px 0 var(--cream);
 }
 
 .tagline {
-  margin: 10px 0 24px;
+  margin: 10px 0 0;
   font-family: var(--pixel-font);
   font-size: 0.95rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--pink);
+  line-height: 1.3;
+  text-wrap: balance;
+  color: #4a1424;
 }
 
 /* ---------- Bio: RPG dialogue box ---------- */
 
+main { padding-top: 44px; }
+
 .bio {
   position: relative;
   margin: 0 0 28px;
-  padding: 18px 20px 26px;
-  text-align: left;
+  padding: 18px 20px 28px;
   line-height: 1.55;
   text-wrap: pretty;
-  background: #15102a;
+  background: #170b18;
   border: 3px solid var(--text);
   box-shadow:
-    inset 0 0 0 3px #15102a,
-    inset 0 0 0 5px #6b5a9e,
+    inset 0 0 0 3px #170b18,
+    inset 0 0 0 5px #7a4a6e,
     6px 6px 0 var(--ink);
 }
 
@@ -101,16 +116,16 @@ h1 {
 
 .bio p:first-child {
   font-family: var(--pixel-font);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   color: var(--cream);
 }
 
-/* Blinking "more text" arrow */
+/* Blinking "more text" arrow: the page's one bit of motion */
 .bio::after {
   content: "";
   position: absolute;
   right: 14px;
-  bottom: 10px;
+  bottom: 11px;
   border: 6px solid transparent;
   border-top: 7px solid var(--pink);
   border-bottom: 0;
@@ -121,50 +136,61 @@ h1 {
   50% { opacity: 0; }
 }
 
-/* ---------- Link buttons ---------- */
+/* ---------- Link menu ---------- */
 
 .links {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 .link {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 16px;
   min-height: 58px;
-  padding: 14px 50px;
+  padding: 12px 44px 12px 18px;
   background: var(--panel);
   border: 3px solid var(--ink);
   box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, 0.08),
+    inset 0 3px 0 rgba(255, 255, 255, 0.07),
     5px 5px 0 var(--ink);
   color: var(--text);
   text-decoration: none;
   font-family: var(--pixel-font);
   font-weight: 600;
   font-size: 1.1rem;
+  line-height: 1.2;
   transition: transform 0.08s steps(2), box-shadow 0.08s steps(2), background 0.08s;
+}
+
+.link svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: var(--cream);
 }
 
 .link:hover,
 .link:focus-visible {
   background: var(--panel-hover);
-  border-color: var(--brand, var(--pink));
+  border-color: var(--brand);
   transform: translate(-2px, -2px);
   box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, 0.08),
+    inset 0 3px 0 rgba(255, 255, 255, 0.07),
     7px 7px 0 var(--ink);
 }
+
+.link:hover svg,
+.link:focus-visible svg { fill: var(--brand); }
 
 .link:active {
   transform: translate(3px, 3px);
   box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, 0.08),
+    inset 0 3px 0 rgba(255, 255, 255, 0.07),
     2px 2px 0 var(--ink);
 }
 
@@ -174,13 +200,13 @@ h1 {
   outline-offset: 4px;
 }
 
-/* Menu-select cursor on hover */
+/* Menu-select cursor */
 .link::after {
   content: "";
   position: absolute;
   right: 16px;
   border: 7px solid transparent;
-  border-left: 8px solid var(--brand, var(--pink));
+  border-left: 8px solid var(--brand);
   border-right: 0;
   opacity: 0;
 }
@@ -188,41 +214,37 @@ h1 {
 .link:hover::after,
 .link:focus-visible::after { opacity: 1; }
 
-.link svg {
-  position: absolute;
-  left: 18px;
-  width: 24px;
-  height: 24px;
-  fill: var(--brand, currentColor);
-}
-
-/* Brand colours for the icons */
-.twitch    { --brand: #a970ff; }
-.youtube   { --brand: #ff4a4a; }
-.bluesky   { --brand: #3d9bff; }
-.gamelog   { --brand: #7ee0a1; }
+/* Brand colours appear on hover/focus only */
+.twitch  { --brand: #a970ff; }
+.youtube { --brand: #ff4a4a; }
+.bluesky { --brand: #3d9bff; }
+.discord { --brand: #7f89f7; }
+.gamelog { --brand: #7ee0a1; }
 
 /* Outline-style icon (game controller) */
 .gamelog svg {
   fill: none;
-  stroke: var(--brand);
+  stroke: var(--cream);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.gamelog svg .dot { fill: var(--brand); stroke: none; }
+.gamelog svg .dot { fill: var(--cream); stroke: none; }
+.gamelog:hover svg,
+.gamelog:focus-visible svg { fill: none; stroke: var(--brand); }
+.gamelog:hover svg .dot,
+.gamelog:focus-visible svg .dot { fill: var(--brand); }
 
-/* ---------- "Want to learn from me?" callout ---------- */
+/* ---------- "Want to learn from me?" ---------- */
 
 .learn {
   display: block;
-  margin-top: 30px;
-  padding: 18px 20px;
+  margin-top: 32px;
+  padding: 18px 20px 20px;
   background: var(--pink);
   border: 3px solid var(--ink);
   box-shadow:
     inset 0 4px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -4px 0 rgba(0, 0, 0, 0.12),
     6px 6px 0 var(--ink);
   color: var(--ink);
   text-decoration: none;
@@ -235,7 +257,6 @@ h1 {
   transform: translate(-2px, -2px);
   box-shadow:
     inset 0 4px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -4px 0 rgba(0, 0, 0, 0.12),
     8px 8px 0 var(--ink);
 }
 
@@ -243,41 +264,58 @@ h1 {
   transform: translate(3px, 3px);
   box-shadow:
     inset 0 4px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -4px 0 rgba(0, 0, 0, 0.12),
     3px 3px 0 var(--ink);
 }
 
 .learn-title {
   display: block;
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 700;
+  line-height: 1.15;
 }
 
 .learn-url {
-  display: inline-block;
-  margin-top: 6px;
-  padding: 2px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 4px 10px;
   background: var(--ink);
   color: var(--cream);
   font-weight: 600;
 }
 
+.learn-url::after {
+  content: "";
+  border: 5px solid transparent;
+  border-left: 6px solid var(--pink);
+  border-right: 0;
+}
+
 /* ---------- Footer ---------- */
 
 footer {
-  margin-top: 36px;
-  font-family: var(--pixel-font);
-  font-size: 0.9rem;
+  padding-top: 36px;
+  padding-bottom: 32px;
+  font-size: 0.85rem;
   color: var(--muted);
 }
 
 footer .heart {
   width: 14px;
   height: 12px;
-  margin-right: 4px;
+  margin-right: 6px;
   vertical-align: -1px;
-  fill: var(--red);
+  fill: var(--pink);
   shape-rendering: crispEdges;
+}
+
+/* ---------- Narrow phones ---------- */
+
+@media (max-width: 360px) {
+  .avatar { width: 96px; height: 96px; }
+  h1 { font-size: 1.8rem; }
+  .profile { gap: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
