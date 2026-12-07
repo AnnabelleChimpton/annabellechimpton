@@ -12,7 +12,7 @@ Open `index.html` and find the `<ul class="links">` list. Each `<li>` is one but
 - delete the whole `<li>…</li>` for platforms you don't use
 - reorder them to change the order on the page
 
-To change the profile picture, replace `avatar.png` (square works best). It is also used as the tab icon and link-preview image.
+To change the profile picture, replace `avatar.png` (square works best). It is also used as the link-preview image and home-screen icon. The browser-tab icon is a separate 32×32 pixel redraw (`favicon.svg` and `favicon-32.png`).
 
 To preview locally, just open `index.html` in a browser.
 
