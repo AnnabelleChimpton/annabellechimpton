@@ -138,3 +138,56 @@ footer {
   .link { transition: none; }
   .link:hover { transform: none; }
 }
+
+/* Outline-style icons (e.g. the game controller) */
+.gamelog   { --brand: #7ee0a1; }
+.gamelog svg {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gamelog svg .dot { fill: var(--brand); stroke: none; }
+
+/* "Want to learn from me?" callout */
+.learn {
+  display: block;
+  margin-top: 28px;
+  padding: 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(106, 63, 209, 0.35), rgba(194, 86, 155, 0.35));
+  border: 1px solid rgba(179, 139, 255, 0.35);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.learn:hover,
+.learn:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.learn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.learn-title {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.learn-url {
+  display: block;
+  margin-top: 6px;
+  color: #e3d4ff;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learn { transition: none; }
+  .learn:hover { transform: none; }
+}
