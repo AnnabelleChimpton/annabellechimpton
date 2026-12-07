@@ -61,9 +61,22 @@ h1 {
 }
 
 .tagline {
-  margin: 6px 0 28px;
+  margin: 6px 0 20px;
   color: var(--muted);
 }
+
+.bio {
+  margin: 0 0 28px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: rgba(179, 139, 255, 0.08);
+  border: 1px solid rgba(179, 139, 255, 0.2);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.bio p { margin: 0; }
+.bio p + p { margin-top: 10px; }
 
 .links {
   list-style: none;
