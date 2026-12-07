@@ -45,6 +45,9 @@ body {
   box-shadow: 0 0 0 6px rgba(179, 139, 255, 0.15);
 }
 
+/* Keep pixel art crisp when scaled */
+img.avatar { image-rendering: pixelated; }
+
 .avatar-initials {
   display: grid;
   place-items: center;

@@ -2,7 +2,7 @@
 
 A single-page "link in bio" site, served by GitHub Pages. People land here from a QR code and tap through to my socials.
 
-No build step: it's just `index.html`, `style.css` and `favicon.svg`.
+No build step: it's just `index.html`, `style.css` and `avatar.png`.
 
 ## Editing links
 
@@ -12,7 +12,7 @@ Open `index.html` and find the `<ul class="links">` list. Each `<li>` is one but
 - delete the whole `<li>…</li>` for platforms you don't use
 - reorder them to change the order on the page
 
-To add a photo, drop a square image in as `avatar.jpg` and follow the comment above the avatar in `index.html`.
+To change the profile picture, replace `avatar.png` (square works best). It is also used as the tab icon and link-preview image.
 
 To preview locally, just open `index.html` in a browser.
 
