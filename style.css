@@ -110,14 +110,10 @@ h1 {
   fill: var(--brand, currentColor);
 }
 
-.link.instagram svg { fill: none; stroke: var(--brand); }
-
 /* Brand colours for the icons */
 .twitch    { --brand: #a970ff; }
 .youtube   { --brand: #ff3b3b; }
-.tiktok    { --brand: #ffffff; }
-.instagram { --brand: #f56fa1; }
-.x         { --brand: #ffffff; }
+.bluesky   { --brand: #3d9bff; }
 
 footer {
   margin-top: 36px;
