@@ -1,0 +1,131 @@
+:root {
+  --bg: #14111c;
+  --bg-glow: #3a1f5c;
+  --card: rgba(255, 255, 255, 0.06);
+  --card-hover: rgba(255, 255, 255, 0.12);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #f4f1fa;
+  --muted: #b3abc4;
+  --accent: #b38bff;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 56px 20px 32px;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, var(--bg-glow), transparent 70%),
+    var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+}
+
+.avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  display: block;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 0 6px rgba(179, 139, 255, 0.15);
+}
+
+.avatar-initials {
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, #6a3fd1, #c2569b);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.tagline {
+  margin: 6px 0 28px;
+  color: var(--muted);
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  padding: 14px 56px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  transition: background 0.15s, transform 0.15s, border-color 0.15s;
+}
+
+.link:hover,
+.link:focus-visible {
+  background: var(--card-hover);
+  border-color: var(--brand, var(--accent));
+  transform: translateY(-2px);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.link svg {
+  position: absolute;
+  left: 18px;
+  width: 24px;
+  height: 24px;
+  fill: var(--brand, currentColor);
+}
+
+.link.instagram svg { fill: none; stroke: var(--brand); }
+
+/* Brand colours for the icons */
+.twitch    { --brand: #a970ff; }
+.youtube   { --brand: #ff3b3b; }
+.tiktok    { --brand: #ffffff; }
+.instagram { --brand: #f56fa1; }
+.x         { --brand: #ffffff; }
+
+footer {
+  margin-top: 36px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link { transition: none; }
+  .link:hover { transform: none; }
+}
