@@ -1,0 +1,14 @@
+# Cloudflare Worker config for the Twitch live-status proxy.
+# Deploy from this folder:  npx wrangler deploy
+name = "annabelle-live"
+main = "twitch-live.js"
+compatibility_date = "2026-06-01"
+
+[vars]
+TWITCH_LOGIN = "annabellechimpton"
+# Sites allowed to read the status. The localhost entries are for local preview.
+ALLOWED_ORIGINS = "https://annabellechimpton.com,https://www.annabellechimpton.com,http://localhost:8000,http://127.0.0.1:8000"
+
+# Secrets are NOT stored in this file. Set them once with:
+#   npx wrangler secret put TWITCH_CLIENT_ID
+#   npx wrangler secret put TWITCH_CLIENT_SECRET
