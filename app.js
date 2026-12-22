@@ -34,7 +34,7 @@
     video: {
       url: 'https://www.youtube.com/shorts/-IixIdQkLzg',
       title: 'Sample clip',
-      caption: 'This is a sample from your Shorts. Pick the real one in config.js.',
+      caption: 'This is a sample from your Shorts. The real one is set in config.js.',
       poster: '',
       aspect: '9:16',
     },
@@ -262,7 +262,7 @@
   function parseVideo(cfg) {
     const url = String((cfg && cfg.url) || '').trim();
     if (!url) return null;
-    const base = { title: cfg.title || 'Featured clip', caption: cfg.caption || '', poster: cfg.poster || '', wide: cfg.aspect === '16:9' };
+    const base = { title: cfg.title || 'Featured clip', caption: cfg.caption || '', poster: cfg.poster || '', captions: cfg.captions || '', wide: cfg.aspect === '16:9' };
     if (/\.(mp4|webm|mov)(\?|#|$)/i.test(url)) return Object.assign(base, { kind: 'file', src: url });
     let u;
     try { u = new URL(url); } catch (e) { console.warn('featuredVideo.url is not a valid URL:', url); return null; }
@@ -291,7 +291,8 @@
   }
 
   function buildVideoSection() {
-    const v = parseVideo(preview('video') ? SAMPLE.video : C.featuredVideo);
+    // The sample only stands in when no real video is configured.
+    const v = parseVideo(C.featuredVideo) || (preview('video') ? parseVideo(SAMPLE.video) : null);
     if (!v) return null;
     const frame = el('div', { class: 'video-frame' + (v.wide ? ' wide' : '') });
     const play = el('button', { class: 'video-play', type: 'button', 'aria-label': `Play video: ${v.title}` },
@@ -303,7 +304,10 @@
     play.addEventListener('click', () => {
       let player;
       if (v.kind === 'file') {
-        player = el('video', { src: v.src, controls: true, autoplay: true, playsinline: true, poster: v.poster || null });
+        player = el('video', {
+          src: v.src, controls: true, autoplay: true, playsinline: true,
+          poster: v.poster || null, 'aria-label': v.title,
+        }, v.captions ? el('track', { kind: 'captions', src: v.captions, srclang: 'en', label: 'English' }) : null);
       } else {
         player = el('iframe', {
           src: v.src, title: v.title, allowfullscreen: true,

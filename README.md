@@ -28,7 +28,7 @@ Sections with nothing configured are hidden. To see them with sample data, add `
 
 - **A link or username**: `links` and `twitch.username`. An empty `''` hides that link.
 - **Words on the page**: `copy`.
-- **Featured video**: paste a URL into `featuredVideo.url`. YouTube/Shorts links, Twitch clip links and video files in this repo all work. Nothing loads from YouTube or Twitch until someone presses play. Add a `poster` image for a nicer still (YouTube's automatic one is low-resolution and cropped for vertical video; Twitch clips have none).
+- **Featured video**: paste a URL into `featuredVideo.url`. YouTube/Shorts links, Twitch clip links and video files in this repo all work. Nothing loads from YouTube or Twitch until someone presses play. The current one is the channel trailer in `media/` (720p web version, poster, and an optional captions track). Add a `poster` image for a nicer still (YouTube's automatic one is low-resolution and cropped for vertical video; Twitch clips have none).
 - **Schedule**: set `schedule.timezone` to your own zone and add `streams`, with times as they appear on your clock. Visitors see them in their own time zone, and the Twitch button shows the next one while you're offline.
 
   ```js

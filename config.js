@@ -92,14 +92,16 @@ window.SITE = {
   // Paste a URL and the section appears. Supported:
   //   YouTube / Shorts   https://www.youtube.com/shorts/VIDEO_ID
   //   Twitch clip        https://clips.twitch.tv/ClipSlug
-  //   A file in this repo  'clips/best-bit.mp4'
+  //   A file in this repo  'media/trailer.mp4'
   // Nothing loads from YouTube or Twitch until the visitor presses play.
   featuredVideo: {
-    url: '',
-    title: '',        // what the clip is, e.g. 'The sub rap that went too far'
+    url: 'media/trailer.mp4',
+    title: 'Meet Annabelle Chimpton, a 37-second Twitch trailer',
     caption: '',      // optional line under the heading
-    poster: '',       // optional still image, e.g. 'clips/best-bit.jpg'.
+    poster: 'media/trailer-poster.jpg', // optional still image.
                       // Recommended for Shorts and required-ish for Twitch clips.
+    captions: 'media/trailer.vtt', // optional .vtt text track (video files only).
+                      // Off by default: the trailer has captions burned in.
     aspect: '9:16',   // '9:16' (vertical) or '16:9'
   },
 
