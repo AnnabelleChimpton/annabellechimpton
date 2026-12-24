@@ -463,7 +463,7 @@ h2::after {
 .play-badge {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: 80%; /* sits in the empty lower part of the poster, clear of the name */
   display: grid;
   place-items: center;
   width: 76px;
